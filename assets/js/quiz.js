@@ -287,7 +287,7 @@
 
     nextButton.hidden = false;
     const last = state.index === state.pool.length - 1;
-    nextButton.textContent = last ? "Voir mon résultat →" : "Question suivante →";
+    nextButton.textContent = last ? "Voir votre résultat →" : "Question suivante →";
     nextButton.focus({ preventScroll: true });
   };
 

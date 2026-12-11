@@ -47,10 +47,13 @@ site-web-entreprise/
     ├── js/quiz.js           Démo « Quiz Éclair » (4 matières, 32 questions)
     ├── img/
     │   ├── favicon.svg      Icône du site (croix)
-    │   └── hero-poster.jpg  Image d’attente du fond vidéo
+    │   ├── hero-poster.jpg  Image d’attente du fond d’accueil
+    │   └── demo-poster.jpg  Image d’attente de la bande démo
     └── video/
         ├── hero-film.mp4    Fond d’accueil 1080p (17 s, sans son)
-        └── hero-film-720.mp4 Version allégée pour mobile
+        ├── hero-film-720.mp4 Version allégée pour mobile
+        ├── demo-1080.mp4    Fond de la bande démo 1080p (6 s, sans son)
+        └── demo-720.mp4     Version allégée pour mobile
 ```
 
 ---
@@ -124,7 +127,7 @@ avec des fondus au début et à la fin, puis écrasez les fichiers ci-dessus. Ex
 `ffmpeg` (à adapter aux dimensions de votre source) :
 
 ```bash
-ffmpeg -i mon-film.mov -an -vf "scale=1920:1080,fps=25,fade=t=in:st=0:d=0.8,fade=t=out:st=16:d=0.8" \
+ffmpeg -i votre-film.mov -an -vf "scale=1920:1080,fps=25,fade=t=in:st=0:d=0.8,fade=t=out:st=16:d=0.8" \
   -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart assets/video/hero-film.mp4
 ffmpeg -i assets/video/hero-film.mp4 -vf "scale=1280:720" -an -c:v libx264 -preset slow -crf 24 \
   -pix_fmt yuv420p -movflags +faststart assets/video/hero-film-720.mp4
@@ -135,13 +138,33 @@ Pour éviter une boucle brutale, gardez le dernier plan proche du premier (même
 cadrage) ou conservez les fondus. Si vous changez de nom de fichier, mettez à jour les attributs
 `data-src` et `data-src-mobile` de la balise `<video>` dans `index.html`.
 
-**Crédits.** Le montage actuel utilise trois extraits de la banque **Pexels**, sous
+**Crédits.** Le fond de l’accueil utilise trois extraits de la banque **Pexels**, sous
 [licence Pexels](https://www.pexels.com/license/) (usage gratuit, modification autorisée, aucune
 attribution obligatoire) : « Kids playing on school campus outdoors » (40071751), « Golden
 crucifix on ornate wall » (31763641) et « Children using a computer » (5892373). Si le site
 devient commercial, conservez la référence de ces sources dans vos archives. Les anciennes
 saynètes `hero-scene-1.svg` et `hero-scene-2.svg` ne sont plus chargées par l’accueil, mais
 restent dans `assets/img/` comme secours illustré.
+
+### f. Vidéo de la bande démo
+
+La section « Un jeu pédagogique, ça se joue » (`index.html`) affiche elle aussi une **vidéo
+réaliste en boucle**, intégrée au cadre bleu : des élèves travaillent sur un ordinateur
+portable, avec les élèves à gauche et l’écran vers la droite. L’extrait est recadré et inversé
+horizontalement (miroir) pour obtenir cette composition. Un voile dégradé
+(`.demo-band-media::after`) garantit la lisibilité du titre et du bouton.
+
+| Fichier | Usage |
+|---|---|
+| `assets/video/demo-1080.mp4` | Version 1080p (2,2 Mo), chargée sur ordinateur |
+| `assets/video/demo-720.mp4` | Version 720p allégée (1,1 Mo), chargée sur mobile |
+| `assets/img/demo-poster.jpg` | Image d’attente et secours pour `prefers-reduced-motion` |
+
+Le fonctionnement est le même que pour l’accueil : chargement à l’approche de la section,
+lecture muette, pause hors écran ou onglet caché, image fixe si le visiteur préfère moins de
+mouvement. Pour remplacer la séquence, écrasez les fichiers ou modifiez les attributs
+`data-src` et `data-src-mobile` de la balise `.demo-bg-video`. Source actuelle : « Students
+working on a laptop in a classroom » (Pexels, 5200028).
 
 ---
 

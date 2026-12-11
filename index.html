@@ -301,10 +301,24 @@
     </section>
 
     <!-- Démo jouable -->
-    <section class="section section--paper">
+    <section class="section section--paper demo-section">
       <div class="container">
         <div class="demo-band reveal">
-          <div>
+          <div class="demo-band-media" aria-hidden="true">
+            <video
+              class="demo-bg-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              tabindex="-1"
+              disablepictureinpicture
+              disableremoteplayback
+              poster="assets/img/demo-poster.jpg"
+              data-src="assets/video/demo-1080.mp4"
+              data-src-mobile="assets/video/demo-720.mp4"></video>
+          </div>
+          <div class="demo-band-copy">
             <p class="eyebrow">Démonstration</p>
             <h2>Un jeu pédagogique, ça se joue.</h2>
             <p>

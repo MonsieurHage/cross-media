@@ -39,34 +39,35 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* ---------- 4. Vidéo de fond du héros ---------- */
-  const heroVideo = $(".hero-video");
-  if (heroVideo) {
+  /* ---------- 4. Vidéos de fond (héros & bande démo) ---------- */
+  const setupBackgroundVideo = (video) => {
+    if (!video) return;
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const smallScreen = window.matchMedia("(max-width: 900px)");
     const saveData = navigator.connection && navigator.connection.saveData;
     const source =
-      smallScreen.matches || saveData ? heroVideo.dataset.srcMobile : heroVideo.dataset.src;
+      smallScreen.matches || saveData ? video.dataset.srcMobile : video.dataset.src;
 
     let sourceLoaded = false;
+    let inView = false;
+
     const ensureSource = () => {
       if (sourceLoaded || !source) return;
-      heroVideo.src = source;
-      heroVideo.load();
+      video.src = source;
+      video.load();
       sourceLoaded = true;
     };
 
     const syncPlayback = () => {
-      if (reduceMotion.matches || document.hidden) {
-        heroVideo.pause();
+      if (reduceMotion.matches || document.hidden || !inView) {
+        video.pause();
         return;
       }
       ensureSource();
-      const attempt = heroVideo.play();
+      const attempt = video.play();
       if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
     };
-
-    syncPlayback();
 
     if (typeof reduceMotion.addEventListener === "function") {
       reduceMotion.addEventListener("change", syncPlayback);
@@ -79,15 +80,21 @@
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) syncPlayback();
-            else heroVideo.pause();
+            inView = entry.isIntersecting;
+            syncPlayback();
           });
         },
-        { threshold: 0.05 }
+        { threshold: 0.05, rootMargin: "200px 0px" }
       );
-      observer.observe(heroVideo);
+      observer.observe(video);
+    } else {
+      inView = true;
+      syncPlayback();
     }
-  }
+  };
+
+  setupBackgroundVideo($(".hero-video"));
+  setupBackgroundVideo($(".demo-bg-video"));
 
   /* ---------- 5. Navigation mobile ---------- */
   const toggle = $(".nav-toggle");
